@@ -352,10 +352,8 @@ H5FD__gds_term(void)
         PRINT_ERROR_STACK;
 
         /* Destroy the error stack */
-        if (H5Eclose_stack(H5FDgds_err_stack_g) < 0) {
+        if (H5Eclose_stack(H5FDgds_err_stack_g) < 0)
             H5FD_GDS_GOTO_ERROR(H5E_VFL, H5E_CLOSEERROR, FAIL, "can't close HDF5 error stack");
-            PRINT_ERROR_STACK;
-        } /* end if */
 
         H5FDgds_err_stack_g = H5I_INVALID_HID;
         H5FDgds_err_class_g = H5I_INVALID_HID;
